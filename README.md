@@ -1,0 +1,52 @@
+# GitHub Actions Fundamentals sandbox
+
+This private starter repository supports a beginner CI exercise with a small
+Python project. It is an initial sandbox, not a production-ready offering.
+The instructor must confirm access, policies, billing, and the exercise reset
+process before using it with learners.
+
+## What is here
+
+- `shop.py`: a simple subtotal calculation, expressed in cents.
+- `tests/`: standard-library `unittest` checks; no package installation needed.
+- `training/ci.yml.example`: a reference workflow that is not active in this
+  location. Learners create their own file in `.github/workflows/`.
+- `training/labs.md`: draft learner exercises.
+
+## Run locally
+
+Requires Python 3.12 for the reference CI workflow. To run the checks:
+
+```shell
+python -m unittest discover -s tests -v
+```
+
+Confirm that the output reports multiple tests; a run discovering zero tests
+is not a successful exercise.
+
+## Start the workflow exercise
+
+Use your assigned copy or branch; do not overwrite another learner's work.
+Create `.github/workflows/ci.yml` from `training/ci.yml.example` and review
+the trigger, permissions, action references, Python version, and test command.
+Commit and push the file, then open the run in the repository's Actions tab.
+
+The reference uses GitHub-hosted runners and GitHub's published checkout and
+setup-python actions pinned to release commits. The repository owner must
+confirm allowed actions and available Actions minutes. Runs may incur charges
+after included usage is exhausted. No deployment credentials are required.
+
+For the failure exercise, follow `training/labs.md` in an isolated branch.
+Change the code back after observing the failure and push a new commit. A
+re-run of the original run uses its original commit; it will not test a later
+fix.
+
+## Before teaching
+
+- Review the workflow and action references against current policies.
+- Test starting states, the failure, recovery, access, and reset instructions.
+- Decide how each participant gets an isolated repository or branch.
+- Prepare an authentic run/log capture and an offline fallback.
+- Have the technical SME and facilitator review the exercises.
+
+Reference: [GitHub Actions documentation](https://docs.github.com/en/actions).
