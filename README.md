@@ -41,6 +41,22 @@ Change the code back after observing the failure and push a new commit. A
 re-run of the original run uses its original commit; it will not test a later
 fix.
 
+## Initial sandbox validation
+
+On November 25, 2026, the reference workflow was tested in this private
+repository on a GitHub-hosted Ubuntu runner using Python 3.12.16:
+
+- [Passing baseline](https://github.com/v-gittykat/github-actions-fundamentals-sandbox/actions/runs/45671514141): all five tests ran.
+- [Controlled failure](https://github.com/v-gittykat/github-actions-fundamentals-sandbox/actions/runs/45671625979): the test step reported
+  the seeded defect.
+- [Recovery](https://github.com/v-gittykat/github-actions-fundamentals-sandbox/actions/runs/45671705385): a new run for the corrected
+  commit passed all five tests.
+
+These are push-triggered runs, not a validation of the pull request event,
+learner access, course timing, or delivery readiness. The `main` branch
+intentionally has no active workflow; the tested workflow is on
+`validation/ci`. SME and facilitator review is still required.
+
 ## Before teaching
 
 - Review the workflow and action references against current policies.
